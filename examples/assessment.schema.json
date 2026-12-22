@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assessment",
+  "type": "object",
+  "required": ["summary", "skills", "strengths", "gaps", "questions"],
+  "properties": {
+    "summary":   { "type": "string" },
+    "skills":    { "type": "array", "items": { "type": "object", "required": ["name", "level", "evidence"], "properties": { "name": { "type": "string" }, "level": { "enum": ["basic", "working", "strong"] }, "evidence": { "type": "array", "items": { "type": "string" }, "minItems": 1 } } } },
+    "strengths": { "type": "array", "items": { "type": "string" } },
+    "gaps":      { "type": "array", "items": { "type": "string" } },
+    "questions": { "type": "array", "items": { "type": "object", "required": ["question", "why"], "properties": { "question": { "type": "string" }, "why": { "type": "string" } } } }
+  }
+}
