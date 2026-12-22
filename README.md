@@ -14,7 +14,7 @@
 
 ## Overview
 
-A CV says what a candidate claims. Their code shows how they work. HireIQ reads both: it pulls the candidate's public repositories, analyses the code alongside the CV, and returns a structured technical assessment with interview questions aimed at the gaps and strengths it found.
+HireIQ helps hiring teams assess technical candidates from the work they have actually built. It pulls a candidate's public repositories, reads the code alongside their CV, and returns a structured technical assessment with interview questions tailored to what the code shows.
 
 ## Pipeline
 
@@ -72,7 +72,7 @@ npm test            # no network, Redis or API calls
 | Path | What it is |
 |---|---|
 | [`src/github.ts`](src/github.ts) | Fetches a candidate's own repositories and picks the files that show how they work |
-| [`src/signals.ts`](src/signals.ts) | Facts measured from the code, including CV claims the code does not back up |
+| [`src/signals.ts`](src/signals.ts) | Facts measured from the code: languages, tests, CI, and CV skills not yet seen in the code |
 | [`src/assess.ts`](src/assess.ts) | Prompt, schema check and one retry; rejects evidence the model never saw |
 | [`src/worker.ts`](src/worker.ts) | Queue wiring |
 
