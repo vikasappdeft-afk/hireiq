@@ -15,7 +15,7 @@ export type Model = (system: string, prompt: string) => Promise<string>;
 
 const SYSTEM = `You are a senior engineer assessing a candidate for a technical role.
 Judge from the code first and the CV second. Every skill must cite evidence as "repo/path" from the excerpts.
-If the CV claims a skill the code does not show, list it under gaps rather than skills.
+If the CV lists a skill the code does not show, mention it under gaps rather than skills.
 Questions must probe specific things you saw (or did not see) in the code.
 Reply with one JSON object only, matching:
 {"summary": string, "skills": [{"name": string, "level": "basic"|"working"|"strong", "evidence": [string]}],
