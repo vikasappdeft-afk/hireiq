@@ -1,5 +1,5 @@
 // Facts we can establish from the code without a model. They anchor the assessment and
-// let reviewers check its claims.
+// let reviewers check what it says.
 
 import type { Repo } from './github.ts';
 
@@ -10,7 +10,7 @@ export type Signals = {
   withCI: string[];
   withTypes: string[];
   lastActive: string | null;
-  cvClaimsWithoutEvidence: string[];
+  cvSkillsNotSeenInCode: string[];
 };
 
 const KNOWN_SKILLS = ['python', 'typescript', 'javascript', 'go', 'rust', 'java', 'kotlin', 'php', 'ruby', 'swift', 'dart',
@@ -27,7 +27,7 @@ export function signals(repos: Repo[], cv: string): Signals {
   const has = (r: Repo, re: RegExp) => r.paths.some((p) => re.test(p));
   const corpus = repos.flatMap((r) => [r.name, r.description ?? '', r.language ?? '', ...Object.keys(r.languages), ...r.paths, ...r.files.map((f) => f.text)])
     .join('\n').toLowerCase();
-  const claimed = KNOWN_SKILLS.filter((s) => new RegExp(`(^|[^a-z])${s.replace('.', '\\.')}([^a-z]|$)`, 'i').test(cv));
+  const listed = KNOWN_SKILLS.filter((s) => new RegExp(`(^|[^a-z])${s.replace('.', '\\.')}([^a-z]|$)`, 'i').test(cv));
 
   return {
     languages,
@@ -36,6 +36,6 @@ export function signals(repos: Repo[], cv: string): Signals {
     withCI: repos.filter((r) => has(r, /^\.github\/workflows\/|^\.gitlab-ci\.yml$|^\.circleci\//)).map((r) => r.name),
     withTypes: repos.filter((r) => has(r, /tsconfig\.json$|\.tsx?$|py\.typed$|mypy\.ini$/)).map((r) => r.name),
     lastActive: repos.map((r) => r.pushedAt).sort().at(-1) ?? null,
-    cvClaimsWithoutEvidence: claimed.filter((s) => !corpus.includes(s.replace('next.js', 'next'))),
+    cvSkillsNotSeenInCode: listed.filter((s) => !corpus.includes(s.replace('next.js', 'next'))),
   };
 }
