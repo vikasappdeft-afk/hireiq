@@ -49,13 +49,13 @@ test('GitHub client skips forks and archived repos', async () => {
   assert.equal(repos[0].files[0].text, 'package main');
 });
 
-test('signals measure languages, tests, CI and unsupported CV claims', () => {
+test('signals measure languages, tests, CI and CV skills not seen in the code', () => {
   const s = signals([repo(), repo({ name: 'scripts', languages: { Python: 10000 }, paths: ['run.py'], files: [] })],
     'Skills: TypeScript, Python, Kubernetes, Redis');
   assert.deepEqual(s.languages.map((l) => l.name), ['Python', 'TypeScript', 'Shell']);
   assert.deepEqual(s.withTests, ['orders-api']);
   assert.deepEqual(s.withCI, ['orders-api']);
-  assert.deepEqual(s.cvClaimsWithoutEvidence, ['kubernetes']);
+  assert.deepEqual(s.cvSkillsNotSeenInCode, ['kubernetes']);
 });
 
 test('prompt stays inside its budget', () => {
