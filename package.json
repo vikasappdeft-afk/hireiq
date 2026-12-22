@@ -1,0 +1,13 @@
+{
+  "name": "hireiq",
+  "version": "0.5.0",
+  "description": "Technical assessments from a candidate's real code and CV",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "worker": "node --experimental-strip-types --no-warnings src/worker.ts",
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts"
+  },
+  "dependencies": { "bullmq": "^5.34.0" }
+}
