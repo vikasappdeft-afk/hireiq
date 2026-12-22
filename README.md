@@ -59,6 +59,23 @@ Selected modules and examples. Click to expand.
 
 </details>
 
+## Run it
+
+Node.js 22.6+, Redis for the queue, `ANTHROPIC_API_KEY`, and optionally `GITHUB_TOKEN` for higher rate limits.
+
+```bash
+npm install
+npm run worker      # BullMQ worker that runs assessments in the background
+npm test            # no network, Redis or API calls
+```
+
+| Path | What it is |
+|---|---|
+| [`src/github.ts`](src/github.ts) | Fetches a candidate's own repositories and picks the files that show how they work |
+| [`src/signals.ts`](src/signals.ts) | Facts measured from the code, including CV claims the code does not back up |
+| [`src/assess.ts`](src/assess.ts) | Prompt, schema check and one retry; rejects evidence the model never saw |
+| [`src/worker.ts`](src/worker.ts) | Queue wiring |
+
 ---
 
 <div align="center">
